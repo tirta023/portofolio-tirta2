@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Tirta</title>
+    <!-- Font Inter: Tegas, jelas, cocok untuk Neo-Brutalism -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Palet warna berani & kontras */
+        :root {
+            --hitam: #000000;
+            --putih: #ffffff;
+            --merah: #ff2d55;
+            --kuning: #ffd60a;
+            --biru: #007aff;
+            --hijau: #30d158;
+            --ungu: #bf5af2;
+            --bayangan: 8px 8px 0 var(--hitam);
+        }
+
+        body {
+            background: var(--putih);
+            color: var(--hitam);
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        nav {
+            padding: 1.2rem 5%;
+            border-bottom: 4px solid var(--hitam);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: var(--putih);
+            z-index: 999;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--hitam);
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.15s ease;
+        }
+
+        .nav-menu a:hover {
+            background: var(--kuning);
+            padding: 0.4rem 0.8rem;
+            border: 3px solid var(--hitam);
+            box-shadow: 5px 5px 0 var(--hitam);
+        }
+
+        .tombol-hp {
+            display: none;
+            font-size: 2.2rem;
+            font-weight: 900;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        /* Bagian Umum */
+        section {
+            padding: 4rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .judul {
+            font-size: 2.8rem;
+            font-weight: 900;
+            margin-bottom: 2.5rem;
+            border-bottom: 5px solid var(--hitam);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        /* Bagian Hero */
+        #hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-teks {
+            flex: 1 1 420px;
+        }
+
+        .hero-teks h1 {
+            font-size: 4.2rem;
+            font-weight: 900;
+            line-height: 1.05;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-teks p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        .tombol {
+            display: inline-block;
+            padding: 1.1rem 2.2rem;
+            background: var(--biru);
+            color: var(--putih);
+            border: 4px solid var(--hitam);
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            box-shadow: var(--bayangan);
+            transition: all 0.15s ease;
+            cursor: pointer;
+        }
+
+        .tombol:hover {
+            transform: translate(5px, 5px);
+            box-shadow: 3px 3px 0 var(--hitam);
+            background: var(--merah);
+        }
+
+        .kotak-ilustrasi {
+            flex: 1 1 380px;
+            height: 420px;
+            background: var(--ungu);
+            border: 4px solid var(--hitam);
+            box-shadow: var(--bayangan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-align: center;
+        }
+
+        /* Tentang Saya */
+        #tentang {
+            background: #f0f0f0;
+            border-top: 4px solid var(--hitam);
+            border-bottom: 4px solid var(--hitam);
+        }
+
+        .isi-tentang {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .isi-tentang p {
+            flex: 1 1 500px;
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        /* Keahlian */
+        .grid-keahlian {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .kartu-keahlian {
+            padding: 2rem;
+            border: 4px solid var(--hitam);
+            box-shadow: var(--bayangan);
+            background: var(--putih);
+            transition: all 0.15s ease;
+        }
+
+        .kartu-keahlian:hover {
+            transform: translate(-6px, -6px);
+            box-shadow: 14px 14px 0 var(--hitam);
+            background: var(--kuning);
+        }
+
+        .kartu-keahlian h3 {
+            font-size: 1.6rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        /* Portofolio */
+        .grid-proyek {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .kartu-proyek {
+            border: 4px solid var(--hitam);
+            box-shadow: var(--bayangan);
+            overflow: hidden;
+            transition: all 0.15s ease;
+        }
+
+        .kartu-proyek:hover {
+            transform: translate(6px, 6px);
+            box-shadow: 2px 2px 0 var(--hitam);
+        }
+
+        .gambar-proyek {
+            height: 210px;
+            border-bottom: 4px solid var(--hitam);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 900;
+        }
+
+        .isi-proyek {
+            padding: 1.5rem;
+        }
+
+        .isi-proyek h3 {
+            font-size: 1.5rem;
+            font-weight: 900;
+            margin-bottom: 0.8rem;
+        }
+
+        /* Kontak */
+        #kontak {
+            background: #f0f0f0;
+            border-top: 4px solid var(--hitam);
+        }
+
+        .form-kontak {
+            max-width: 720px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-kontak input,
+        .form-kontak textarea {
+            padding: 1.1rem;
+            border: 3px solid var(--hitam);
+            font-size: 1.1rem;
+            font-weight: 600;
+            background: var(--putih);
+            outline: none;
+        }
+
+        .form-kontak textarea {
+            min-height: 160px;
+            resize: vertical;
+        }
+
+        .form-kontak input:focus,
+        .form-kontak textarea:focus {
+            box-shadow: 6px 6px 0 var(--hitam);
+        }
+
+        /* Footer */
+        footer {
+            border-top: 4px solid var(--hitam);
+            padding: 2rem;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* Responsif HP */
+        @media (max-width: 768px) {
+            .tombol-hp {
+                display: block;
+            }
+
+            .nav-menu {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--putih);
+                border-bottom: 4px solid var(--hitam);
+                flex-direction: column;
+                padding: 1.5rem 5%;
+                gap: 1rem;
+                display: none;
+            }
+
+            .nav-menu.aktif {
+                display: flex;
+            }
+
+            .hero-teks h1 {
+                font-size: 2.7rem;
+            }
+
+            .judul {
+                font-size: 2.1rem;
+            }
+
+            .grid-proyek {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">TIRTA</div>
+        <div class="tombol-hp" id="btnMenu">☰</div>
+        <ul class="nav-menu" id="menuNav">
+            <li><a href="#hero">Beranda</a></li>
+            <li><a href="#tentang">Tentang Saya</a></li>
+            <li><a href="#keahlian">Keahlian</a></li>
+            <li><a href="#portofolio">Proyek</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero -->
+    <section id="hero">
+        <div class="hero-teks">
+            <h1>Halo, Saya Tirta<br>Pengembang & Desainer</h1>
+            <p>Membuat karya digital yang tegas, fungsional, dan berkarakter. Menggabungkan logika pemrograman dengan desain yang berani.</p>
+            <a href="#portofolio" class="tombol">LIHAT KARYA SAYA</a>
+        </div>
+        <div class="kotak-ilustrasi">FOTO / ILUSTRASI</div>
+    </section>
+
+    <!-- Tentang Saya -->
+    <section id="tentang">
+        <h2 class="judul">TENTANG SAYA</h2>
+        <div class="isi-tentang">
+            <p>Saya Tirta, seseorang yang tertarik mendalami dunia pemrograman dan desain visual. Saya suka menciptakan hal-hal yang tidak hanya berfungsi baik, tapi juga terlihat jelas, tegas, dan mudah dipahami. Saya terus belajar hal baru, mulai dari pembuatan tampilan website hingga penyelesaian masalah logika pemrograman. Bagi saya, hasil yang rapi dan sesuai tujuan adalah hal yang utama.</p>
+            <div class="kotak-ilustrasi" style="height: 260px;">PROFIL</div>
+        </div>
+    </section>
+
+    <!-- Keahlian -->
+    <section id="keahlian">
+        <h2 class="judul">KEAHLIAN SAYA</h2>
+        <div class="grid-keahlian">
+            <div class="kartu-keahlian">
+                <h3>HTML & CSS</h3>
+                <p>Membangun struktur halaman dan mengatur tampilan agar rapi, responsif, dan sesuai desain.</p>
+            </div>
+            <div class="kartu-keahlian">
+                <h3>JavaScript</h3>
+                <p>Menambahkan interaksi, logika, dan fitur dinamis pada halaman web.</p>
+            </div>
+            <div class="kartu-keahlian">
+                <h3>Desain Kreatif</h3>
+                <p>Menyusun tata letak, warna, dan tulisan agar tampilan menarik dan mudah dibaca.</p>
+            </div>
+            <div class="kartu-keahlian">
+                <h3>Pemecahan Masalah</h3>
+                <p>Mencari solusi sederhana dan efektif untuk setiap tantangan pemrograman.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portofolio -->
+    <section id="portofolio">
+        <h2 class="judul">PROYEK SAYA</h2>
+        <div class="grid-proyek">
+            <div class="kartu-proyek">
+                <div class="gambar-proyek" style="background: var(--merah);">PROYEK 1</div>
+                <div class="isi-proyek">
+                    <h3>Halaman Profil Diri</h3>
+                    <p>Situs portofolio sederhana yang rapi, responsif, dan menerapkan gaya desain neo-brutalism.</p>
+                </div>
+            </div>
+            <div class="kartu-proyek">
+                <div class="gambar-proyek" style="background: var(--kuning);">PROYEK 2</div>
+                <div class="isi-proyek">
+                    <h3>Daftar Catatan Kegiatan</h3>
+                    <p>Aplikasi mencatat hal-hal yang harus dikerjakan dengan fitur tambah, tandai, dan hapus.</p>
+                </div>
+            </div>
+            <div class="kartu-proyek">
+                <div class="gambar-proyek" style="background: var(--hijau);">PROYEK 3</div>
+                <div class="isi-proyek">
+                    <h3>Tampilan Katalog Sederhana</h3>
+                    <p>Tata letak daftar barang atau karya yang mudah dilihat di HP maupun komputer.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="kontak">
+        <h2 class="judul">HUBUNGI SAYA</h2>
+        <form class="form-kontak" id="formPesan">
+            <input type="text" placeholder="Nama Lengkap" required>
+            <input type="email" placeholder="Alamat Email" required>
+            <textarea placeholder="Tulis pesan Anda..." required></textarea>
+            <button type="submit" class="tombol">KIRIM PESAN</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Tirta - Semua Hak Dilindungi</p>
+    </footer>
+
+    <script>
+        // Menu HP
+        const btnMenu = document.getElementById('btnMenu');
+        const menuNav = document.getElementById('menuNav');
+
+        btnMenu.addEventListener('click', () => {
+            menuNav.classList.toggle('aktif');
+        });
+
+        // Tutup menu saat diklik salah satu tautan
+        menuNav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menuNav.classList.remove('aktif');
+            });
+        });
+
+        // Kirim formulir
+        document.getElementById('formPesan').addEventListener('submit', e => {
+            e.preventDefault();
+            alert('Pesan berhasil terkirim! Terima kasih sudah menghubungi saya.');
+            e.target.reset();
+        });
+
+        // Gulir halus
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const tujuan = document.querySelector(this.getAttribute('href'));
+                if(tujuan) {
+                    tujuan.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+  </html>
+              
