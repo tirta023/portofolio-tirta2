@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>portofolio saya</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background: #0f172a;
+            color: #e0e7ff;
+            line-height: 1.6;
+        }
+        header {
+            background: #1e293b;
+            padding: 20px 30px;
+            border-bottom: 2px solid #3b82f6;
+            position: sticky;
+            top: 0;
+        }
+        nav {
+            margin-top: 10px;
+        }
+        nav a {
+            color: #93c5fd;
+            margin-right: 20px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        nav a:hover {
+            color: #f0f9ff;
+            text-decoration: underline;
+        }
+        section {
+            padding: 30px;
+            max-width: 900px;
+            margin: auto;
+        }
+        h2 {
+            color: #60a5fa;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #3b82f6;
+            padding-bottom: 5px;
+        }
+        .about-box {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .about-box img {
+            width: 180px;
+            height: 180px;
+            border-radius: 12px;   
+            border: 3px solid #3b82f6;
+            object-fit: cover;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #334155;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background: #1e3a8a;
+            color: #f0f9ff;
+        }
+        .skillls-list{
+            list-style: none;
+            margin-top: 10px;
+        }
+        .skillls-list li {
+            padding: 6px 0;
+            border-bottom: 1px dashed #475569;
+        }
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+        .portofolio-item {
+            background: #1e293b;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #3b82f6;
+            text-align: center;
+        }
+        .portofolio-item img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 5px;
+        margin-bottom: 8px;
+        }
+        form {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #3b82f6;
+            margin-top: 10px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 8px 0;
+            background: #0f172a;
+            border: 1px solid #3b82f6;
+            border-radius: 5px;
+            color: #e0e7ff;
+        }
+        button {
+            background: #2563eb;
+            color: #f0f9ff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #1d4ed8;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #94a3b8;
+            font-size: 14px;
+            border-top: 1px solid #334155;
+            margin-top: 20px;
+        }
+        </style>
+</head>
+<body>
+    <header>
+        <h1>Portofolio Saya</h1>
+        <nav>
+            <a href="#about">Tentang Saya</a>
+            <a href="#skills">Keahlian</a>
+            <a href="#portfolio">Portofolio</a>
+            <a href="#contact">Kontak</a>
+        </nav>
+    </header>
+    <section id="about">
+        <h2>Tentang Saya</h2>
+        <div class="about-box">
+            <img src="foto portofolio.jpg" alt="Foto Profil">
+            <p>halo! nama saya <strong>Tirta Rahma</strong>, seorang siswa yang tertarik dengan dunia pemrograman. Saya senang belajar hal baru, terutama membuat tampilan website yang rapi dan menarik.</p>
+            
+            <br><p><strong>Nama:</strong> Tirta Rahma</p>
+            <p><strong>Kelas:</strong> X - PPLG 2</p>
+            <p><strong>Sekolah:</strong> SMK Negeri 2 Magelang</p></br>
+        </div>
+    </section>
+    <section id="skills">
+        <h2>Keahlian</h2>
+        <ul class="skillls-list">
+            <li>HTML & CSS Dasar</li>
+            <li>Desain Grafis</li>
+            <li>Microsoft Office</li>
+            <li>Penulisan & Komunikasi</li>
+            <li>Bahasa Inggris Dasar</li>
+        </ul>
+    </section>
+    <section id="education">
+        <h2>Pendidikan</h2>
+        <table>
+            <tr>
+                <th>Tingkat</th>
+                <th>Nama Sekolah</th>
+                <th>Tahun</th>
+            </tr>
+            <tr>
+                <td>SD</td>
+                <td>SD Negeri Geneng 2</td>
+                <td>2017 - 2023</td>
+            </tr>
+            <tr>
+                <td>SMP</td>
+                <td>SMP Negeri 12 Magelang</td>
+                <td>2023 - 2026</td>
+            </tr>
+            <tr>
+                <td>SMK</td>
+                <td>SMK Negeri 2 Magelang</td>
+                <td>2026 - Sekarang</td>
+            </tr>
+        </table>
+    </section>
+    <section id="portfolio">
+        <h2>Portofolio</h2>
+        <div class="portfolio-grid">
+            <div class="portofolio-item">
+                <img src="foto biodata.jpg" alt="Portofolio 1">
+                <p>Biodata</p>
+                <a href="biodata.html" style="color: #3b82f6; text-decoration: none;">Lihat Detail</a>
+            </div>
+            <div class="portofolio-item">
+                <img src="desain poster.jpg" alt="Portofolio 2">
+                <p>Desain Grafis Poster</p>
+                <a href="desain-poster.html" style="color: #3b82f6; text-decoration: none;">Lihat Detail</a>
+            </div>
+            <div class="portofolio-item">
+                <img src="presentasi sekolah.jpg" alt="Portofolio 3">
+                <p>Presentasi Sekolah</p>
+                <a href="presentasi-sekolah.html" style="color: #3b82f6; text-decoration: none;">Lihat Detail</a>
+            </div>
+        </div>
+    </section>
+    <section id="contact">
+        <h2>Kontak</h2>
+        <form action="tirtarahmaazalia23@gmail.com" method="get">
+            <label for="name">Nama:</label>
+            <input type="text" id="name" name="name" required>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+            <label for="message">Pesan: silahkan kirim pesan Anda</label>
+            <textarea id="message" name="message" required></textarea>
+            <button type="submit">Kirim</button>
+        </form>
+    </section>
+    <footer>
+        &copy; 2026 Portofolio Tirta Rahma - Semua hak dilindungi.
+    </footer>
+</body>
+</html>
